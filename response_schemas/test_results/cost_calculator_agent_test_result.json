@@ -1,0 +1,38 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6945576c78787390cded8279",
+  "test_message": "Architecture: 1 agent, 1 KB, 1 tool. Tokens: 50K input/month, 100K output/month. Model: gpt-4.1. Sessions: 500/month",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-19T13:48:22.754458",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "component_costs": {
+      "agent_creation": 5,
+      "kb_creation": 10,
+      "tool_integration": 3,
+      "memory_sessions": 1000
+    },
+    "token_costs": {
+      "input_tokens": {
+        "count": 50000,
+        "cost_per_1k": 0.03,
+        "total": 1.5
+      },
+      "output_tokens": {
+        "count": 100000,
+        "cost_per_1k": 0.06,
+        "total": 6
+      },
+      "total_token_cost": 7.5
+    },
+    "total_monthly_cost": 1025.5,
+    "cost_breakdown_details": "Agent creation: $5, KB creation: $10, Tool integration: $3, Memory (500 sessions): $1000, Token costs: $7.5 (input: 50K x $0.03/1K = $1.5; output: 100K x $0.06/1K = $6). No RAI instances assumed. No additional surcharges for GPT-4.1 provided in instructions\u2014baseline rates used.",
+    "pricing_notes": "Memory session costs dominate due to volume. Review need for all sessions to optimize cost. GPT-4.1 assumed same pricing as baseline."
+  },
+  "raw_response": "{\n  \"component_costs\": {\n    \"agent_creation\": 5,\n    \"kb_creation\": 10,\n    \"tool_integration\": 3,\n    \"memory_sessions\": 1000\n  },\n  \"token_costs\": {\n    \"input_tokens\": {\n      \"count\": 50000,\n      \"cost_per_1k\": 0.03,\n      \"total\": 1.5\n    },\n    \"output_tokens\": {\n      \"count\": 100000,\n      \"cost_per_1k\": 0.06,\n      \"total\": 6\n    },\n    \"total_token_cost\": 7.5\n  },\n  \"total_monthly_cost\": 1025.5,\n  \"cost_breakdown_details\": \"Agent creation: $5, KB creation: $10, Tool integration: $3, Memory (500 sessions): $1000, Token costs: $7.5 (input: 50K x $0.03/1K = $1.5; output: 100K x $0.06/1K = $6). No RAI instances assumed. No additional surcharges for GPT-4.1 provided in instructions\u2014baseline rates used.\",\n  \"pricing_notes\": \"Memory session costs dominate due to volume. Review need for all sessions to optimize cost. GPT-4.1 assumed same pricing as baseline.\"\n}"
+}

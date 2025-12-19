@@ -1,0 +1,25 @@
+{
+  "agent_name": "Token Estimator Agent",
+  "agent_id": "6945576bf6d93e181164e7a3",
+  "test_message": "Problem: Customer support chatbot with 1 KB for FAQs and Slack escalation tool. Expecting 500 monthly sessions. Average conversation length: 5 exchanges",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-19T13:48:12.172503",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "avg_input_tokens": 120,
+    "avg_output_tokens": 100,
+    "monthly_token_volume": 220000,
+    "token_breakdown": {
+      "agent_interaction": 110000,
+      "KB_retrieval": 60000,
+      "tool_calls": 50000
+    },
+    "estimation_notes": "Estimates assume each exchange consists of a user query (~60 tokens) and agent context (~60 tokens) as input; responses average 100 tokens. For 5 exchanges per session and 500 sessions, total exchanges = 2500. KB retrieval is triggered on 50% of exchanges (1250 calls, ~48 tokens per retrieval). Slack escalation tool is used in ~40% of sessions (200 sessions \u00d7 5 exchanges = 1000 tool interactions, ~50 tokens per call). Rounding applied for simplicity."
+  },
+  "raw_response": "{\n  \"avg_input_tokens\": 120,\n  \"avg_output_tokens\": 100,\n  \"monthly_token_volume\": 220000,\n  \"token_breakdown\": {\n    \"agent_interaction\": 110000,\n    \"KB_retrieval\": 60000,\n    \"tool_calls\": 50000\n  },\n  \"estimation_notes\": \"Estimates assume each exchange consists of a user query (~60 tokens) and agent context (~60 tokens) as input; responses average 100 tokens. For 5 exchanges per session and 500 sessions, total exchanges = 2500. KB retrieval is triggered on 50% of exchanges (1250 calls, ~48 tokens per retrieval). Slack escalation tool is used in ~40% of sessions (200 sessions \u00d7 5 exchanges = 1000 tool interactions, ~50 tokens per call). Rounding applied for simplicity.\"\n}"
+}
